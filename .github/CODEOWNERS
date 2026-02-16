@@ -1,0 +1,168 @@
+# CODEOWNERS file for Acme Product Platform
+# This file defines individuals or teams responsible for code in the repository.
+#
+# Each line is a file pattern followed by one or more owners.
+# Order is important; the last matching pattern takes precedence.
+
+# Default owners for everything in the repo
+# Unless a later match takes precedence, these users will be requested for review
+*                                   @acme/core-team
+
+# Documentation
+*.md                                @acme/docs-team @jsmith
+/docs/                              @acme/docs-team @jsmith
+/wiki/                              @acme/docs-team
+
+# Configuration files
+/.github/                           @acme/devops-team @cmartinez
+/config/                            @acme/devops-team
+*.yml                               @acme/devops-team
+*.yaml                              @acme/devops-team
+docker-compose.yml                  @acme/devops-team @cmartinez
+Dockerfile                          @acme/devops-team @cmartinez
+.dockerignore                       @acme/devops-team
+
+# CI/CD
+/.github/workflows/                 @acme/devops-team @cmartinez @jdoe
+/.github/actions/                   @acme/devops-team
+
+# Infrastructure as Code
+/infrastructure/                    @acme/devops-team @cmartinez
+/terraform/                         @acme/devops-team @cmartinez
+/k8s/                              @acme/devops-team @cmartinez
+
+# Security-sensitive files
+/SECURITY.md                        @acme/security-team
+/security/                          @acme/security-team
+**/auth*                           @acme/security-team @ajohnson
+**/security*                       @acme/security-team
+
+# Backend code
+/src/api/                          @acme/backend-team @ajohnson
+/src/services/                     @acme/backend-team @ajohnson
+/src/models/                       @acme/backend-team @ajohnson
+/src/database/                     @acme/backend-team @ajohnson
+/src/middleware/                   @acme/backend-team @ajohnson
+*.controller.ts                    @acme/backend-team @ajohnson
+*.service.ts                       @acme/backend-team @ajohnson
+*.repository.ts                    @acme/backend-team @ajohnson
+
+# Frontend code
+/src/components/                   @acme/frontend-team @bwilson
+/src/pages/                        @acme/frontend-team @bwilson
+/src/hooks/                        @acme/frontend-team @bwilson
+/src/styles/                       @acme/frontend-team @bwilson
+*.tsx                              @acme/frontend-team @bwilson
+*.css                              @acme/frontend-team
+*.scss                             @acme/frontend-team
+
+# State management
+/src/store/                        @acme/frontend-team @bwilson @jdoe
+/src/redux/                        @acme/frontend-team @bwilson
+/src/context/                      @acme/frontend-team @bwilson
+
+# API contracts
+/src/types/api/                    @acme/backend-team @acme/frontend-team @jdoe
+/openapi/                          @acme/backend-team @acme/frontend-team
+*.openapi.yml                      @acme/backend-team @acme/frontend-team
+
+# Database
+/migrations/                       @acme/backend-team @ajohnson @jdoe
+/seeds/                            @acme/backend-team @ajohnson
+schema.sql                         @acme/backend-team @ajohnson @jdoe
+
+# Tests
+**/*.test.ts                       @acme/qa-team
+**/*.test.tsx                      @acme/qa-team
+**/*.spec.ts                       @acme/qa-team
+**/*.spec.tsx                      @acme/qa-team
+/tests/                            @acme/qa-team
+/e2e/                              @acme/qa-team
+
+# Dependencies
+package.json                       @acme/tech-leads @jdoe
+package-lock.json                  @acme/tech-leads @jdoe
+yarn.lock                          @acme/tech-leads @jdoe
+pnpm-lock.yaml                     @acme/tech-leads @jdoe
+
+# TypeScript configuration
+tsconfig*.json                     @acme/tech-leads @jdoe @bwilson
+
+# Build configuration
+vite.config.ts                     @acme/frontend-team @bwilson @jdoe
+webpack.config.js                  @acme/frontend-team @bwilson
+rollup.config.js                   @acme/frontend-team @bwilson
+
+# Linting and formatting
+.eslintrc*                         @acme/tech-leads @jdoe
+.prettierrc*                       @acme/tech-leads @jdoe
+.editorconfig                      @acme/tech-leads @jdoe
+
+# Git
+.gitignore                         @acme/tech-leads @jdoe
+.gitattributes                     @acme/tech-leads @jdoe
+
+# Environment files (should be reviewed carefully)
+.env.example                       @acme/devops-team @acme/security-team @cmartinez
+
+# API Gateway configuration
+/gateway/                          @acme/backend-team @acme/devops-team @ajohnson
+
+# Monitoring and observability
+/monitoring/                       @acme/devops-team @cmartinez
+/logging/                          @acme/devops-team @cmartinez
+
+# Third-party integrations
+/integrations/                     @acme/backend-team @ajohnson @jdoe
+/webhooks/                         @acme/backend-team @ajohnson
+
+# Critical business logic (requires multiple reviewers)
+/src/services/payment*             @acme/backend-team @acme/security-team @ajohnson @jdoe
+/src/services/order*               @acme/backend-team @ajohnson @jdoe
+/src/services/billing*             @acme/backend-team @acme/security-team @ajohnson
+
+# Performance-critical code
+/src/utils/performance*            @acme/tech-leads @jdoe
+/src/optimization/                 @acme/tech-leads @jdoe
+
+# Legal and compliance
+/LICENSE                           @jsmith
+/CONTRIBUTING.md                   @jsmith @jdoe
+/CODE_OF_CONDUCT.md               @jsmith
+
+# Release management
+/CHANGELOG.md                      @acme/tech-leads @jsmith @jdoe
+/VERSION                           @acme/tech-leads @jdoe
+
+# Product specifications
+/specs/                            @jsmith @jdoe
+/requirements/                     @jsmith
+
+# Design assets
+/design/                           @acme/design-team
+/assets/                           @acme/design-team @acme/frontend-team
+*.svg                              @acme/design-team @bwilson
+*.png                              @acme/design-team
+*.jpg                              @acme/design-team
+*.jpeg                             @acme/design-team
+
+# Localization
+/locales/                          @acme/i18n-team
+/i18n/                             @acme/i18n-team
+*.po                               @acme/i18n-team
+*.pot                              @acme/i18n-team
+
+# Scripts
+/scripts/                          @acme/devops-team @cmartinez
+*.sh                               @acme/devops-team
+*.bash                             @acme/devops-team
+
+# Mobile-specific (if applicable)
+/mobile/                           @acme/mobile-team
+
+# Platform-specific overrides
+# These take precedence over earlier rules
+
+# Critical production files - require approval from tech lead
+/src/config/production.ts          @jdoe
+/deployment/production/            @jdoe @cmartinez
